@@ -1,0 +1,51 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Prompt Mixers · Kai Djuric</title>
+<style>
+*{box-sizing:border-box}body{background:#101314;color:#f8f6e9;font:16px/1.5 system-ui;margin:auto;padding:4vw;max-width:1180px}header,footer{border-block:1px solid #424745;padding:16px 0}header,b,small{font: bold 12px monospace;letter-spacing:2px;color:#d6ff72}h1{font-size:clamp(40px,7vw,90px);line-height:1;margin:32px 0 10px;letter-spacing:-.06em}p,label,footer{color:#bfc5bf}main{display:grid;grid-template-columns:34% 1fr;gap:28px;margin:36px 0}nav a{display:block;padding:10px;border-bottom:1px solid #414644;text-decoration:none}a{color:inherit}nav a:hover,[aria-current]{background:#303730;color:#d6ff72}section{background:#202526;border-radius:20px;padding:clamp(16px,3vw,36px);align-self:start}h2{font-size:36px;line-height:1.1;margin:15px 0 0}#art{height:92px;display:flex;align-items:center;gap:1%;margin:20px 0}i{flex:1;background:var(--ink);border-radius:5px}form{display:grid;grid-template-columns:1fr 1fr;gap:12px}input,select,textarea,button{font:inherit;border:1px solid #505757;background:#121617;color:white;border-radius:9px;padding:11px;width:100%;margin:5px 0 12px}textarea{resize:vertical;min-height:160px}button{width:auto;cursor:pointer;margin-right:6px}#copy{background:#d6ff72;color:#111;font-weight:bold}label{min-width:0}footer{font-size:14px}@media(max-width:720px){main{display:block}nav{display:flex;overflow:auto;white-space:nowrap;margin-bottom:15px}form{grid-template-columns:1fr}textarea{min-height:230px}}
+</style>
+<header>KAI DJURIC &nbsp; / &nbsp; MUSIC TOOLS</header>
+<h1>Prompt Mixers</h1><p>Free web edition · Choose a sound, shape the arrangement and copy your prompt into Treblo or another music tool.</p>
+<main><nav aria-label="Choose a mixer"></nav><section>
+<small id=series></small><h2 id=nameplate></h2><div id=genre></div><div id=art aria-hidden=true></div>
+<form onsubmit="return false"><label>Arrangement<select id=take><option>Album Take</option><option>Close-up</option><option>Night Mix</option></select></label><label>Tempo (BPM)<input id=bpm type=number min=30 max=260></label><label>Featured instrument<input id=lead></label><label>Pulse<select id=pulse><option>Steady</option><option>Broken beat</option><option>Half-time</option><option>Free flowing</option><option>Syncopated</option></select></label></form>
+<label>Prompt · Edit after setting the controls<textarea id=out></textarea></label>
+<button id=copy>Copy prompt</button><button id=save>Save take</button><button id=download>Export TXT</button><div id=statusbox role=status></div><div id=saved></div></section></main>
+<footer>These free mixers use new starter presets. The original offline libraries are sold separately on Gumroad · <a href="https://7729096936013.gumroad.com/l/rzrgue">KAI (2,009 prompts)</a> · <a href="https://7729096936013.gumroad.com/l/utvfte">KAY Album Series (81 tracks)</a>. Saved takes stay in this browser.</footer>
+<script>
+const data=[
+['KAI Prompt Mixer','Bristol Pocket · Jazz grooves',112,'Rhodes','Lock round bass to hand percussion within two bars. Leave space for a live soloist.'],
+['Permafrost','Glacial ambient',58,'Bowed cello','Stretch low string swells across long silences. Let ice clicks mark the edges of each phrase.'],
+['Metamorphosis','Baroque electronics',108,'Harpsichord','Pass a short figure between counterpoint voices. Gradually replace the last voice with a filtered synth.'],
+['Dusk to Dawn','Desert post-rock',84,'Slide guitar','Open with a single guitar harmonic. Build a wide crescendo over floor toms and a sustained bass pedal.'],
+['Nocturne','Electronic tango',118,'Bandoneón','Let a dry bass ostinato answer clipped piano chords. Cut the ensemble for one breath before each return.'],
+['Green House','Koto and electronics',94,'Koto','Scatter plucked harmonics over a soft electronic pulse. Let pitch bends trail into short stereo echoes.'],
+['Raga of the Rains','Hindustani and modal jazz',76,'Bansuri','Begin over a tanpura drone. Bring in brushed drums and open piano voicings after the first long breath.'],
+['Carnatic Current','Carnatic electronics',126,'Veena','Circle a plucked phrase over live mridangam. Let a synth bass double only the final accents.'],
+['Desert Sirens','Rajasthani folk-funk',105,'Khartal','Trade crisp wooden clicks with a muted funk bass. Bring in bowed kamaicha between phrases.'],
+['Bombay Nocturne','Ghazal noir',68,'Sarangi','Let a bowed response follow each harmonium phrase. Keep tabla quiet and close in the mix.'],
+['Cloud Forest','Folk and ambient post-rock',88,'Acoustic guitar','Layer fingerpicked patterns over soft field ambience. Bring distant cymbal rolls forward as the chords widen.']]
+const $=id=>document.getElementById(id),nav=document.querySelector('nav'),slug=d=>d[0].toLowerCase().replaceAll(' ','-')
+let current
+data.forEach((d,j)=>{let a=document.createElement('a');a.href='#'+slug(d);a.textContent=String(j).padStart(2,'0')+'  '+d[0];nav.append(a)})
+function mix(){
+$('out').value=current[1]+' at '+$('bpm').value+' BPM. '+$('pulse').value+' pulse. Feature '+($('lead').value.trim()||current[3])+'. '+current[4]+' '+['Balance the full ensemble in a warm room.','Strip back the accompaniment and capture the featured instrument up close.','Shift the accents off the beat, darken the bass and use short dub delays.'][$('take').selectedIndex]
+$('statusbox').textContent=''
+}
+function openMixer(){
+current=data.find(d=>'#'+slug(d)===location.hash)||data[0]
+let j=data.indexOf(current)
+Array.from(nav.children).forEach((a,k)=>{if(j===k){a.setAttribute('aria-current','page');nav.scrollLeft=a.offsetLeft-nav.offsetLeft}else a.removeAttribute('aria-current')})
+$('series').textContent=j?'KAY / ALBUM '+String(j).padStart(2,'0'):'KAI / STUDIO'
+$('nameplate').textContent=current[0];$('genre').textContent=current[1];$('bpm').value=current[2];$('lead').value=current[3];$('take').selectedIndex=$('pulse').selectedIndex=0
+$('art').style.setProperty('--ink','hsl('+(78+j*37)+' 85% 72%)')
+$('art').innerHTML=Array.from({length:52},(_,n)=>'<i style="height:'+(8+88*Math.abs(Math.sin(n*.21+j)*Math.cos(n*.49+j)))+'%"></i>').join('')
+mix();showSaved()
+}
+document.querySelector('form').oninput=mix
+$('bpm').onchange=()=>{$('bpm').value=Math.max(30,Math.min(260,+$('bpm').value||current[2]));mix()}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('out').value);$('statusbox').textContent='Copied'}catch{$('out').select();$('statusbox').textContent='Select Copy from your device menu.'}}
+const key=()=>'kai.mix.'+slug(current)
+function showSaved(){$('saved').replaceChildren();try{for(let t of JSON.parse(localStorage.getItem(key())||'[]')){let p=document.createElement('p');p.textContent=t;$('saved').append(p)}}catch{$('statusbox').textContent='Storage unavailable. Export TXT to keep your take.'}}
+$('save').onclick=()=>{try{localStorage.setItem(key(),JSON.stringify([$('out').value,...JSON.parse(localStorage.getItem(key())||'[]')]));showSaved();$('statusbox').textContent='Take saved below'}catch{$('statusbox').textContent='Use Export TXT to keep this take.'}}
+$('download').onclick=()=>{let a=document.createElement('a');a.href='data:text/plain;charset=utf-8,'+encodeURIComponent($('out').value);a.download=slug(current)+'.txt';a.click()}
+onhashchange=openMixer;openMixer()
+</script></html>
