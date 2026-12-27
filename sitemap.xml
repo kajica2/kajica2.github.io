@@ -1,9 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://kajica2.github.io/</loc></url>
-<url><loc>https://kajica2.github.io/learn/</loc></url>
-<url><loc>https://kajica2.github.io/studio/</loc></url>
-<url><loc>https://kajica2.github.io/about/</loc></url>
-<url><loc>https://kajica2.github.io/music-tools/</loc></url>
-<url><loc>https://kajica2.github.io/music-editions/</loc></url>
-<url><loc>https://kajica2.github.io/full-immersive/</loc></url>
+  <url><loc>https://kajica2.github.io/</loc></url>
+  <url><loc>https://kajica2.github.io/learn/</loc></url>
+  <url><loc>https://kajica2.github.io/studio/</loc></url>
+  <url><loc>https://kajica2.github.io/about/</loc></url>
+  <url><loc>https://kajica2.github.io/music-tools/</loc></url>
+  <url><loc>https://kajica2.github.io/music-editions/</loc></url>
+  <url><loc>https://kajica2.github.io/full-immersive/</loc></url>
+  <url><loc>https://kajica2.github.io/music-editions/lessons/trumpet-first-breath/</loc></url>
+  <url><loc>https://kajica2.github.io/music-editions/lessons/7-8-rhythm-short-short-long/</loc></url>
+  <url><loc>https://kajica2.github.io/music-editions/lessons/one-note-harmony/</loc></url>
 </urlset>
