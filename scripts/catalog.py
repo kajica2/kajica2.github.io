@@ -39,4 +39,5 @@ def encode(data):
 insert('music-tools','catalog','const products='+encode(items)+';',True)
 insert('music-tools','fallback','\n'.join(fallback))
 insert('music-editions','records','\n'.join(rows))
-insert('music-editions','offers','const offers='+encode(offers)+';',True)
+details = {p['k']:[p['title'],p['summary'],p['price'],p['url']] for p in items}
+insert('music-editions','offers','const offers='+encode(offers)+', packages='+encode(details)+';',True)

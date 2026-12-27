@@ -88,7 +88,7 @@ document.querySelector('.cta').onclick=e=>{e.preventDefault();history.pushState(
 </style>
 <section id="desk" hidden aria-label="PDF reader">
 <div id="bar"><a href="./#library">← PDFs</a><strong>Score desk</strong><button id="link" title="Turn both parts together, keeping the page offset">Link turns</button><button id="swap">Swap</button><button id="mode">Single</button></div>
-<div id="panels"></div></section>
+<dialog id="packInfo" aria-labelledby="packName" style="width:min(86vw,450px);border:0;border-radius:12px;background:#faf9f5;color:#171715;padding:25px"><form method="dialog"><button style="float:right">Close</button></form><small>Free PDF · Optional download</small><h2 id="packName"></h2><p id="packText"></p><a id="packBuy" style="display:inline-block;padding:14px 20px;border-radius:32px;background:#191915;color:white"></a></dialog><div id="panels"></div></section>
 <script type="module">
 /*offers*/const offers={
   "Short Short Long": "hdgzki",
@@ -156,6 +156,181 @@ document.querySelector('.cta').onclick=e=>{e.preventDefault();history.pushState(
   "Course-Workbook": "ixypab",
   "108 Studies · Chapters": "fehyui",
   "Long Lines · Individual scores": "hzzzism"
+}, packages={
+  "hdgzki": [
+    "Short Short Long",
+    "A free 7/8 lesson in English and Serbian, grouping seven subdivisions as 2 + 2 + 3. Includes a 28-second audio reference.",
+    "€0+",
+    "https://7729096936013.gumroad.com/l/hdgzki"
+  ],
+  "hcahvg": [
+    "Odd Hours",
+    "Eight odd-meter grooves, 16 brass studies, a gap metronome and a short 7/8 lesson.",
+    "€24+",
+    "https://7729096936013.gumroad.com/l/hcahvg"
+  ],
+  "dbsysn": [
+    "Brass in Odd Time",
+    "Sixteen call-and-response studies in 5/8, 7/8, 9/8 and 11/8, B♭ and concert parts, with MusicXML, MIDI and MP3.",
+    "€12+",
+    "https://7729096936013.gumroad.com/l/dbsysn"
+  ],
+  "tnufye": [
+    "The Vanishing Click",
+    "Offline gap metronome, eleven patterns, eight drills and a seven-day plan with MP3 drills.",
+    "€7+",
+    "https://7729096936013.gumroad.com/l/tnufye"
+  ],
+  "heosuy": [
+    "Uneven Streets",
+    "Eight odd-meter electronic sessions, 40 WAV files, eight multitrack MIDI files and eight MP3 arrangements.",
+    "€15+",
+    "https://7729096936013.gumroad.com/l/heosuy"
+  ],
+  "hqfvck": [
+    "First Breath",
+    "A free four-page tone lesson, an offline practice page and a pitch reference for B♭ trumpet and flugelhorn.",
+    "€0+",
+    "https://7729096936013.gumroad.com/l/hqfvck"
+  ],
+  "xnmuoe": [
+    "Breath Before Sound — Trumpet and Flugelhorn Tone Development",
+    "A seven-day tone routine with 16 studies, an offline practice app and an original play-along.",
+    "€12+",
+    "https://7729096936013.gumroad.com/l/xnmuoe"
+  ],
+  "fehyui": [
+    "Breath Before Sound — 108 Studies",
+    "108 progressive study pages with 324 exercises for B♭ trumpet and flugelhorn.",
+    "€12+",
+    "https://7729096936013.gumroad.com/l/fehyui"
+  ],
+  "vgxwwl": [
+    "Jazz Trumpet Workshop",
+    "108 jazz studies and 24 cadence drills in a 120-page PDF for intermediate B♭ trumpet and flugelhorn.",
+    "€15+",
+    "https://7729096936013.gumroad.com/l/vgxwwl"
+  ],
+  "hzzzism": [
+    "Long Lines — Volumes 1–6 (PDF edition)",
+    "144 modal études for B♭ trumpet and flugelhorn across six volumes and 324 pages.",
+    "€19+",
+    "https://7729096936013.gumroad.com/l/hzzzism"
+  ],
+  "wfwqgw": [
+    "Long Lines Studio",
+    "24 B♭ études, offline practice player, 54-page book and 24 demos plus 24 backings. Covers volume one of Long Lines.",
+    "€15+",
+    "https://7729096936013.gumroad.com/l/wfwqgw"
+  ],
+  "uvdgxj": [
+    "The Colour of One Note",
+    "A free one-minute harmony exercise with a browser player and two MP3s at 60 BPM.",
+    "€0+",
+    "https://7729096936013.gumroad.com/l/uvdgxj"
+  ],
+  "qxomqd": [
+    "Mode by Mode",
+    "21 modal jazz études with 42 MP3s, 21 MIDI files, 21 MusicXML scores and a 36-page book.",
+    "€12+",
+    "https://7729096936013.gumroad.com/l/qxomqd"
+  ],
+  "vamzh": [
+    "Seven Colors — Modal Jazz Lab",
+    "Hear seven modes against a pedal in twelve keys. Includes concert, B♭ and E♭ notation, four-bar studies and MusicXML export.",
+    "€12+",
+    "https://7729096936013.gumroad.com/l/vamzh"
+  ],
+  "uteba": [
+    "Five Notes, Twelve Ways",
+    "12 call-and-response studies with concert and B♭ scores, 24 practice tracks and an offline player.",
+    "€9+",
+    "https://7729096936013.gumroad.com/l/uteba"
+  ],
+  "elrhd": [
+    "Night Lines",
+    "24 Belgrade jazz études in a 100-page book with B♭ and concert parts plus 24 MIDI play-alongs.",
+    "€9+",
+    "https://7729096936013.gumroad.com/l/elrhd"
+  ],
+  "mahrv": [
+    "Three Notes In — Volumes 1–3",
+    "Three 100-page pattern books, 144 MIDI files and 144 editable MusicXML scores.",
+    "€15+",
+    "https://7729096936013.gumroad.com/l/mahrv"
+  ],
+  "zbdrkk": [
+    "Long Lines Piano Accompaniment",
+    "24 concert-pitch accompaniments of 64 bars with MP3, MIDI and MusicXML. Horn book is sold separately.",
+    "€12+",
+    "https://7729096936013.gumroad.com/l/zbdrkk"
+  ],
+  "glduuj": [
+    "Morning Study No. 12",
+    "An eight-page piano study with editable score and MP3 at 112 BPM.",
+    "€5+",
+    "https://7729096936013.gumroad.com/l/glduuj"
+  ],
+  "tqzzeh": [
+    "Bamboo Rain",
+    "An 11-page solo piano nocturne with MusicXML and MP3 reference.",
+    "€5+",
+    "https://7729096936013.gumroad.com/l/tqzzeh"
+  ],
+  "qipbjo": [
+    "I Just Wana Love You Baby",
+    "Solo and two-piano editions with individual parts, editable notation and two MP3 references.",
+    "€7+",
+    "https://7729096936013.gumroad.com/l/qipbjo"
+  ],
+  "jxqijh": [
+    "Two Bars In",
+    "Five Notes, Twelve Ways, Belgrade After Dark, Pulse Prints and The Gig Book in one performance suite, with Keys Out and an expanded practice book.",
+    "€29+",
+    "https://7729096936013.gumroad.com/l/jxqijh"
+  ],
+  "oztdyy": [
+    "Belgrade After Dark",
+    "Six grooves from 90 to 128 BPM with 30 stereo WAVs, six multitrack MIDI files and six longer MP3 play-alongs.",
+    "€15+",
+    "https://7729096936013.gumroad.com/l/oztdyy"
+  ],
+  "bqxtft": [
+    "Pulse Prints",
+    "Six four-bar motion loops in widescreen and vertical Full HD. Includes 12 silent MP4s and a projection guide.",
+    "€12+",
+    "https://7729096936013.gumroad.com/l/bqxtft"
+  ],
+  "zyzigw": [
+    "The Gig Book",
+    "Offline set planner, printable show sheets and 12 booking messages in both English and Serbian.",
+    "€7+",
+    "https://7729096936013.gumroad.com/l/zyzigw"
+  ],
+  "kmdpem": [
+    "Kai Logic Chains",
+    "PDF and browser guide for recording trumpet, flugelhorn and vocals with stock Logic Pro effects.",
+    "€7+",
+    "https://7729096936013.gumroad.com/l/kmdpem"
+  ],
+  "rzrgue": [
+    "KAI Prompt Mixer for Treblo | 2,009 Music Prompts",
+    "Search 2,009 text prompts across 32 sets. Compare two versions offline, then copy one into Treblo for audio generation.",
+    "$12+",
+    "https://7729096936013.gumroad.com/l/rzrgue"
+  ],
+  "utvfte": [
+    "KAY Album Series | 10 Prompt Mixers for Treblo",
+    "10 offline mixers, 81 track ideas and 243 editable music prompts in one ZIP, with cover art and liner notes for each fictional album.",
+    "€9+",
+    "https://7729096936013.gumroad.com/l/utvfte"
+  ],
+  "ixypab": [
+    "From Skill to Course",
+    "A practical guide, workbook, two videos and an offline course builder for musicians, designers and teachers.",
+    "€15+",
+    "https://7729096936013.gumroad.com/l/ixypab"
+  ]
 };/*endoffers*/
 const books=[["Breath-Before-Sound", "Breath Before Sound", "Breath Before Sound", 24], ["Start-with-G", "Start with G", "Breath Before Sound", 1], ["Quick-Reference", "Quick Reference", "Breath Before Sound", 1], ["Tone-Workbook", "Tone Workbook", "Breath Before Sound", 8], ["First-Light-Bb", "First Light B\u266d", "Breath Before Sound", 1], ["First-Light-Concert", "First Light Concert", "Breath Before Sound", 1], ["Five-Notes-Bb", "Five Notes B\u266d", "Five Notes, Twelve Ways", 6], ["Five-Notes-Concert", "Five Notes Concert", "Five Notes, Twelve Ways", 6], ["Five-Notes-Eb", "Five Notes E\u266d", "Five Notes, Twelve Ways", 4], ["Seven-Colors-Scorebook", "Seven Colors Scorebook", "Seven Colors \u2014 Modal Jazz Lab", 7], ["Session-Guide", "Session Guide", "Belgrade After Dark", 4], ["Chart-Book", "Chart Book", "Belgrade After Dark", 2], ["Chart-Book-with-Eb", "Chart Book with E\u266d", "Belgrade After Dark", 4], ["Keys-Out-Eb", "Keys Out E\u266d", "Belgrade After Dark", 2], ["Session-Guide-with-Eb", "Session Guide with E\u266d", "Belgrade After Dark", 6], ["Projection-Guide", "Projection Guide", "Pulse Prints", 3], ["Show-File", "Show File", "The Gig Book", 6], ["Two-Bars-In-Playbook", "Two Bars In Playbook", "Two Bars In", 2], ["Kai-Djuric-Eb-Charts", "Kai Djuric E\u266d Charts", "Two Bars In", 11], ["First-Lesson-Eb", "First Lesson E\u266d", "Two Bars In", 1], ["Two-Bars-In-Eb", "Two Bars In E\u266d", "Two Bars In", 5], ["First-Breath", "First Breath", "First Breath", 4], ["Breath-Before-Sound-108", "Breath Before Sound 108", "Breath Before Sound \u2014 108 Studies", 112], ["Jazz-Trumpet-Workshop", "Jazz Trumpet Workshop", "Jazz Trumpet Workshop", 120], ["Night-Lines", "Night Lines", "Night Lines", 100], ["Three-Notes-In", "Three Notes In", "Three Notes In \u2014 Volumes 1\u20133", 100], ["Three-Notes-In-Vol-2", "Three Notes In Vol 2", "Three Notes In \u2014 Volumes 1\u20133", 100], ["Three-Notes-In-Vol-3", "Three Notes In Vol 3", "Three Notes In \u2014 Volumes 1\u20133", 100], ["Long-Lines", "Long Lines", "Long Lines \u2014 Volumes 1\u20136 (PDF edition)", 54], ["Long-Lines-Vols-2-6", "Long Lines Vols 2\u20136", "Long Lines \u2014 Volumes 1\u20136 (PDF edition)", 270], ["Mode-by-Mode", "Mode by Mode", "Mode by Mode", 36], ["Brass-Bb", "Brass B\u266d", "Odd Hours", 10], ["Brass-Concert", "Brass Concert", "Odd Hours", 10], ["Seven-in-Three", "Seven in Three", "Odd Hours", 2], ["Seven-Day-Plan", "Seven Day Plan", "Odd Hours", 4], ["Session-Atlas", "Session Atlas", "Odd Hours", 4], ["From-Skill-to-Course", "From Skill to Course", "From Skill to Course", 12], ["Course-Workbook", "Course Workbook", "From Skill to Course", 4], ["01-First-sounds", "01 First sounds", "108 Studies \u00b7 Chapters", 9], ["02-Measured-time", "02 Measured time", "108 Studies \u00b7 Chapters", 9], ["03-Connected-playing", "03 Connected playing", "108 Studies \u00b7 Chapters", 9], ["04-Lip-flexibility", "04 Lip flexibility", "108 Studies \u00b7 Chapters", 9], ["05-Major-scales", "05 Major scales", "108 Studies \u00b7 Chapters", 9], ["06-Minor-colours", "06 Minor colours", "108 Studies \u00b7 Chapters", 9], ["07-Chromatic-motion", "07 Chromatic motion", "108 Studies \u00b7 Chapters", 9], ["08-Intervals-and-chords", "08 Intervals and chords", "108 Studies \u00b7 Chapters", 9], ["09-Turns-and-ornaments", "09 Turns and ornaments", "108 Studies \u00b7 Chapters", 9], ["10-Double-tonguing", "10 Double tonguing", "108 Studies \u00b7 Chapters", 9], ["11-Triple-tonguing", "11 Triple tonguing", "108 Studies \u00b7 Chapters", 9], ["12-Characteristic-studies", "12 Characteristic studies", "108 Studies \u00b7 Chapters", 9], ["Breath-Before-Sound-Jazz", "Breath Before Sound Jazz", "Breath Before Sound \u00b7 Editions", 112], ["Breath-Before-Sound-v1.1", "Breath Before Sound \u00b7 1.1", "Breath Before Sound \u00b7 Editions", 27], ["I-Just-Wana-Love-You-Baby-Duet", "I Just Wana Love You Baby Duet", "I Just Wana Love You Baby", 6], ["I-Just-Wana-Love-You-Baby-Piano-I", "I Just Wana Love You Baby Piano I", "I Just Wana Love You Baby", 2], ["I-Just-Wana-Love-You-Baby-Piano-II", "I Just Wana Love You Baby Piano II", "I Just Wana Love You Baby", 2], ["I-Just-Wana-Love-You-Baby-Solo-Piano-v2", "I Just Wana Love You Baby Solo Piano \u00b7 2", "I Just Wana Love You Baby", 4], ["Long-Lines-Piano", "Long Lines Piano", "Long Lines \u00b7 Individual scores", 100], ["Long-Lines-Vol-2", "Long Lines Vol 2", "Long Lines \u00b7 Individual scores", 54], ["Long-Lines-Vol-3", "Long Lines Vol 3", "Long Lines \u00b7 Individual scores", 54], ["Long-Lines-Vol-4", "Long Lines Vol 4", "Long Lines \u00b7 Individual scores", 54], ["Long-Lines-Vol-5", "Long Lines Vol 5", "Long Lines \u00b7 Individual scores", 54], ["Long-Lines-Vol-6", "Long Lines Vol 6", "Long Lines \u00b7 Individual scores", 54], ["Kai-Logic-Chains", "Kai Logic Chains", "Recording guides", 3], ["Kai-Recording-Sessions", "Kai Recording Sessions", "Recording guides", 3], ["Bamboo-Rain-Nocturne", "Bamboo Rain Nocturne", "Solo piano", 11], ["Morning-Study-No-12", "Morning Study No 12", "Solo piano", 8], ["One-Lesson", "One Lesson", "Teaching", 3], ["Trumpet-Blues-Bb-Duet", "Trumpet Blues B\u266d Duet", "Trumpet Blues", 3], ["Trumpet-Blues-Bb-Trumpet-I", "Trumpet Blues B\u266d Trumpet I", "Trumpet Blues", 2], ["Trumpet-Blues-Bb-Trumpet-II", "Trumpet Blues B\u266d Trumpet II", "Trumpet Blues", 2], ["Trumpet-Blues-Duet", "Trumpet Blues \u00b7 Piano duet", "Trumpet Blues", 6], ["Trumpet-Blues-Piano-I", "Trumpet Blues Piano I", "Trumpet Blues", 3], ["Trumpet-Blues-Piano-II", "Trumpet Blues Piano II", "Trumpet Blues", 3], ["Two-Bars-One-Breath-Extended", "Two Bars One Breath Extended", "Two Bars, One Breath", 4], ["Two-Bars-One-Breath", "Two Bars One Breath", "Two Bars, One Breath", 1], ["Ultimate-Exercise-01", "Ultimate Exercise 01", "Ultimate Exercise", 1], ["Ultimate-Exercise-02", "Ultimate Exercise 02", "Ultimate Exercise", 2], ["Ultimate-Exercise-03", "Ultimate Exercise 03", "Ultimate Exercise", 2], ["Ultimate-Exercise-04", "Ultimate Exercise 04", "Ultimate Exercise", 2], ["Ultimate-Exercise-05", "Ultimate Exercise 05", "Ultimate Exercise", 2]], params=new URLSearchParams(location.search), $=id=>document.getElementById(id);
 const shelf=$('library'), search=$('findPDF');
@@ -195,7 +370,17 @@ if(books.some(b=>b[0]===params.get('left'))){
  box.querySelectorAll('.extra').forEach(a=>a.remove());box.querySelectorAll('a').forEach(a=>a.href=a.hasAttribute('download')?url:url+'#page='+s.page);
  const offer=offers[file]||offers[collection]
  if(offer){
- const a=document.createElement('a');a.className='extra';a.href='/music-tools/#'+offer;a.textContent='View pack →';find('.pick').append(a)
+ const a=document.createElement('a');a.className='extra';a.href='/music-tools/#'+offer;a.textContent='Pack details'
+ a.onclick=event=>{
+ event.preventDefault()
+ const [name,summary,price,url]=packages[offer]
+ $('packName').textContent=name
+ $('packText').textContent=summary
+ $('packBuy').href=url
+ $('packBuy').textContent='Get on Gumroad · '+price+' ↗'
+ $('packInfo').showModal()
+ }
+ find('.pick').append(a)
  }
  status.textContent='Loading page…';find('canvas').hidden=true;find('canvas').style.display='none';
  try{
