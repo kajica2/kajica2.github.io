@@ -32,10 +32,10 @@ footer{background:var(--dark);border-top:1px solid var(--line);padding:24px 0 30
 @media(max-width:360px){.nav nav{gap:8px}.hero-buttons .btn{flex:auto}.hero h1{font-size:59px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
-</head>
+<link rel="stylesheet" href="/kai.css"></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="wrap nav"><a href="#top" class="wordmark" aria-label="Kai Djuric, home">KAI DJURIC</a><nav aria-label="Main navigation"><a href="#about">Artist</a><a href="#films">Films</a><a href="#formats">Formats</a><a href="#contact">Contact</a></nav></div></header>
+<div role="navigation" aria-label="Kai Djuric" class="kbar"><a class="kname" href="/">Kai Djuric</a><div class="klinks"><a href="/learn/">Learn</a><a href="/full-immersive/" aria-current="page">Performances</a><a href="/studio/">Studio</a><a href="/about/">About</a></div></div><div class="wrap" style="display:flex;gap:20px;flex-wrap:wrap;padding-top:18px"><a href="#films">Films</a><a href="#formats">Live formats</a><a href="#contact">Bookings</a></div>
 <main id="main">
 <section class="hero" id="top" aria-labelledby="hero-heading">
 <img class="hero-photo" src="assets/kai-studio.jpg" alt="Art-directed portrait of Kai Djuric in a warmly lit music studio" width="1536" height="1024" fetchpriority="high">
@@ -116,10 +116,10 @@ footer{background:var(--dark);border-top:1px solid var(--line);padding:24px 0 30
 <div class="kicker">For festivals &amp; venues</div><h2 id="format-title">Performance formats.</h2>
 <div class="formats"><article class="format"><h3>Full Immersive AV</h3><p>Live electronics and brass within an evolving sound and light environment. For audiovisual festivals, contemporary art spaces and experimental stages.</p></article><article class="format"><h3>Live DJ &amp; Brass</h3><p>Electronic selections and improvised trumpet or flugelhorn, with an emphasis on groove, human timing and musical exchange.</p></article><article class="format"><h3>Sound &amp; Light Lab</h3><p>Audio-reactive visual work, listening and electronic experimentation in a curated screening or installation context.</p></article></div>
 <p class="booking-note">Proposed formats for booking discussion. Duration, lineup, audio, projection, lighting and technical requirements are agreed with each presenter.</p>
-<section class="connect" id="contact" aria-labelledby="contact-heading"><div><h2 id="contact-heading">Let’s create an experience.</h2><p>Explore the music and performance work through Kai’s official artist channels.</p></div><div class="contact-links"><a class="btn" href="https://open.spotify.com/artist/1B8EL0wYsopJcokXDSuTP5" target="_blank" rel="noopener noreferrer">Spotify</a><a class="btn btn-secondary" href="https://www.youtube.com/@kaidjuric" target="_blank" rel="noopener noreferrer">YouTube</a><button type="button" class="share-btn" id="share">Share portfolio</button></div><div class="share-status" id="share-status" role="status"></div></section>
+<section class="connect" id="contact" aria-labelledby="contact-heading"><div><h2 id="contact-heading">Let’s create an experience.</h2><p>For bookings and collaborations, email <a class="mail" href="mailto:kai.djuric@gmail.com" style="text-decoration:underline;overflow-wrap:anywhere">kai.djuric@gmail.com</a>.</p></div><div class="contact-links"><a class="btn" href="https://open.spotify.com/artist/1B8EL0wYsopJcokXDSuTP5" target="_blank" rel="noopener noreferrer">Spotify</a><a class="btn btn-secondary" href="https://www.youtube.com/@kaidjuric" target="_blank" rel="noopener noreferrer">YouTube</a><button type="button" class="share-btn" id="share">Share portfolio</button></div><div class="share-status" id="share-status" role="status"></div></section>
 </div></section>
 </main>
-<footer><div class="wrap footer-inner"><strong>Kai Djuric · Full Immersive</strong><span>Art-directed portraits: AI-assisted, based on artist imagery. Films link to original uploads.</span></div></footer>
+<footer><div class="wrap footer-inner"><strong>Kai Djuric · Full Immersive</strong><span>Art-directed portraits: AI-assisted, based on artist imagery. Films link to original uploads.</span></div></footer><div class="kfoot" role="contentinfo"><span>© Kai Djuric · Belgrade</span><div class="klinks"><a href="/music-editions/">Scores</a><a href="/music-tools/">Practice packs</a><a href="/about/#contact">Contact</a><a href="/archive/">Archive</a><a href="https://github.com/kajica2">GitHub ↗</a></div></div>
 <script>
 const track=document.querySelector('#track'),prev=document.querySelector('#prev'),next=document.querySelector('#next'),filters=[...document.querySelectorAll('.filter')],clips=[...document.querySelectorAll('.clip')],count=document.querySelector('#count');
 const update=()=>{prev.disabled=track.scrollLeft<=2;next.disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-3};

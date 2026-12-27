@@ -38,3 +38,9 @@ Edit `projects.json`. Every entry MUST have:
 - `capabilities` (from the controlled taxonomy in `schema/capability-taxonomy.json`)
 
 Commit + push. The rebuild action regenerates the pages.
+
+## Artist site
+
+The public homepage links Learn, Performances, Studio and About. The previous hub lives under /archive/. The HTML pages are maintained directly. Shared presentation lives in kai.css. Update scripts/catalog.json after checking published products, then run `python3 scripts/catalog.py` and commit both generated HTML files with the catalog. Keep existing permalink keys, reader query parameters and PDF filenames stable. Price changes should also be checked against editorial text. Check the root sitemap when adding pages.
+
+Before publishing, test /music-editions/#free, a side-by-side comparison, /music-tools/#All, saved items, previews, Back navigation and the booking link. Keep credentials, buyer data and private output outside the repository. Pages exclusions do not make repository contents private.

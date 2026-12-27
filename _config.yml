@@ -1,0 +1,9 @@
+exclude:
+  - internal/
+  - dist/
+  - node_modules/
+  - scripts/
+  - projects.json
+  - agents.json
+  - package.json
+  - package-lock.json

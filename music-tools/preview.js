@@ -43,6 +43,7 @@ function slide(i){
  if(!song)return
  const a=$('audio'),v=$('video'),play=$('.play'),seek=$('.seek input'),bars=[...document.querySelectorAll('.seek i')]
  function draw(){
+ if(!a.isConnected)return
  let t=a.currentTime/(a.duration||1)
  seek.value=t*1000
  bars.forEach((b,n)=>b.classList.toggle('played',n<bars.length*t))
@@ -52,7 +53,7 @@ function slide(i){
  function tick(){if(a.isConnected&&!a.paused){draw();raf=requestAnimationFrame(tick)}}
  a.onloadedmetadata=draw
  a.onplay=()=>{play.textContent='Ⅱ';play.setAttribute('aria-label','Pause audio preview');tick()}
- a.onpause=()=>{cancelAnimationFrame(raf);play.textContent='▶';play.setAttribute('aria-label','Play audio preview');if(v&&!clip)v.pause();draw()}
+ a.onpause=()=>{if(!a.isConnected)return;cancelAnimationFrame(raf);play.textContent='▶';play.setAttribute('aria-label','Play audio preview');if(v&&!clip)v.pause();draw()}
  seek.oninput=()=>{if(a.duration){a.currentTime=seek.value*a.duration/1000;sync();draw()}}
  play.onclick=()=>{if(a.paused){if(a.ended)a.currentTime=0;sync();if(v&&!reduced)v.play().catch(()=>{});a.play().catch(()=>{a.controls=true})}else a.pause()}
  if(v&&!clip)v.onpause=()=>{if(!a.paused)a.pause()}
