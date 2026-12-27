@@ -23,21 +23,22 @@ jobs:
         run: node scripts/validate.mjs projects.json agents.json
       - name: Rebuild
         run: node scripts/build.mjs --source . --out dist
-      - name: Move dist/public/* to repo root
+      - name: Check the published catalog
         run: |
-          shopt -s dotglob
-          cp -rn dist/public/* .
-          shopt -u dotglob
-      - name: Move dist/internal/* to /internal
+          python3 scripts/catalog.py
+          git diff --exit-code -- music-tools/index.html music-editions/index.html
+      - name: Add new public archive records only
         run: |
-          mkdir -p internal
-          cp -rn dist/internal/* internal/ 2>/dev/null || true
+          for dir in agents assets/agents api/v1; do
+            mkdir -p "$dir"
+            cp -rn "dist/public/$dir/." "$dir/"
+          done
       - name: Commit regenerated files
         run: |
           git config user.name "hub-builder"
           git config user.email "builder@agent.local"
-          git add -A
-          if [ -n "$(git status --porcelain)" ]; then
+          git add -- agents/ assets/agents/ api/v1/
+          if ! git diff --cached --quiet; then
             git commit -m "hub: regenerate from projects.json + agents.json"
             git push
           fi
