@@ -1,18 +1,354 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Music Tools — Kai Djuric</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore Kai Djuric’s free music lessons, brass studies, piano scores and odd-meter practice packs. Preview scores and shop on Gumroad."><title>Music Tools — Kai Djuric</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#faf9f5;color:#181815;font:16px Arial,sans-serif;--red:#fa4a18}button,a{color:inherit;cursor:pointer;text-decoration:none;font:inherit}button{background:none;border:0;padding:0}header,nav,.bar,.brand,.title,.actions,footer{display:flex;align-items:center}main,header,footer{width:90%;max-width:1410px;margin:auto}header,footer,.bar,.title{justify-content:space-between}header{height:86px;border-bottom:1px solid #cbc9c2}.brand{font-size:26px;letter-spacing:-1.4px;font-weight:750;gap:10px}.disc{width:37px;height:37px;border-radius:50%;background:radial-gradient(#171713 0 6%,var(--red) 7% 29%,#151512 30% 47%,#666 48% 49%,#151512 50% 60%,#666 61% 62%,#151512 63%)}nav{gap:32px;font-size:15px;font-weight:500}.active{border-bottom:2px solid var(--red);padding:7px 0}nav button:hover,footer a:hover{color:#bd340f}.saved{display:flex;gap:7px;align-items:center}svg{display:block}section{display:flex;align-items:center;justify-content:space-between;padding:clamp(40px,4.2vw,80px) 0;position:relative}h1{font-size:clamp(68px,7.7vw,126px);letter-spacing:-.079em;margin:0 0 18px;line-height:.98;font-weight:700}h1 span{color:var(--red)}p{line-height:1.5;color:#565550;margin:0}section p{font-size:clamp(17px,1.4vw,22px);letter-spacing:-.35px}#wave{width:44%;overflow:visible}.actions{gap:9px}.actions button,#clear{border:1px solid #c9c8bf;border-radius:40px;padding:10px 19px;font-size:15px}.actions button:hover,#clear:hover{border-color:#171713}.actions [aria-pressed=true]{color:white;background:#171713;border-color:#171713}.bar{margin-bottom:25px}.views{gap:6px}.views button{padding:9px;border-radius:7px;border:0;color:#797975}.views [aria-pressed=true]{background:#eae9e2;color:#151512}.views small{margin-right:12px;font-size:14px;color:#61605b}#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:39px 24px}article{position:relative;min-width:0}.item{text-align:left;display:block;width:100%}.art{overflow:hidden;border-radius:10px;background:#eee}.art img,dialog img{width:100%;aspect-ratio:16/9;display:block;object-fit:cover;transition:transform .35s}.item:hover img{transform:scale(1.035)}.title{margin-top:16px;gap:8px}h2{margin:0;font-size:clamp(20px,1.6vw,26px);letter-spacing:-.045em}.price{font-size:17px;font-weight:600;letter-spacing:-.5px}.meta{display:block;color:#686761;margin-top:6px;font-size:15px}.heart,.close{background:#fffef9;border-radius:50%;padding:9px;position:absolute;right:12px;top:12px}.heart:hover,.heart[aria-pressed=true]{color:#ee4216}[aria-pressed=true] .love{fill:currentColor}#grid.list{display:block}.list article{border-top:1px solid #cccac2;padding:16px 0}.list .item{display:flex;align-items:center;gap:24px;padding-right:62px}.list .art{width:18%}.list .info{flex:1}.list .title{margin:0}.list .heart{top:calc(50% - 18px);right:0;border:1px solid #ccc}footer{margin-top:70px;padding:28px 0 40px;border-top:1px solid #ccc;font-size:14px}dialog{width:min(92%,550px);border:0;border-radius:14px;background:#faf9f5;color:inherit;padding:0}dialog::backdrop{background:#14120fc2}.copy{padding:30px}.copy h2{font-size:32px;margin-right:28px}.copy p{margin-top:15px}.buy{display:block;text-align:center;padding:15px;background:#181815;color:white;border-radius:40px;margin-top:24px}.buy:hover{background:#bd340f}#empty{text-align:center;padding:45px 0}#clear{margin-top:20px}
 @media(max-width:980px){#grid{grid-template-columns:repeat(2,1fr)}#wave{width:36%}.actions button{padding:9px 13px}.views small{display:none}}
 @media(max-width:740px){header{height:70px}.brand{font-size:21px;gap:6px}.disc{width:29px;height:29px}nav{gap:15px;font-size:14px}nav .active{display:none}section{display:block;padding:38px 0 26px}h1{font-size:12vw;margin-bottom:12px}#wave{position:absolute;width:27%;right:0;top:34px}section p{font-size:16px;max-width:85%}.bar{display:block;margin-bottom:19px}.views{display:none}.actions{overflow:auto;gap:6px;scrollbar-width:none}.actions button{font-size:14px;padding:9px 12px;flex-shrink:0}#grid{gap:28px 14px}.title{margin-top:12px}.copy{padding:22px}}
 @media(max-width:580px){#grid{grid-template-columns:1fr}.actions button{font-size:13px;padding:9px 2.3vw}.saved{gap:4px}h2{font-size:22px}}
+
+aside{display:flex;align-items:center;gap:14px;background:#1c1b18;color:white;padding:26px 3%;border-radius:12px;margin-bottom:32px;flex-wrap:wrap}
+aside div{flex:1 1 340px}aside strong{font-size:26px;letter-spacing:-1px}aside p{color:#e1dfd8;margin-top:6px;max-width:62ch}
+aside a,.shop{border:1px solid #aaa79f;border-radius:30px;padding:13px 16px;font-weight:bold;font-size:14px}
+aside a:last-child,.shop:hover{background:#ff6539;color:#181815;border-color:transparent}
+aside a:hover{background:white;color:black}
+#filters{flex-wrap:wrap;overflow:visible}#filters button{padding:10px 14px}.bar{gap:14px;flex-wrap:wrap}
+article{display:flex;flex-direction:column}.info p{margin-top:10px;font-size:15px}
+.title{align-items:baseline}.price{white-space:nowrap}
+.links{display:flex;align-items:center;gap:16px;padding-top:18px;margin-top:auto;flex-wrap:wrap}
+.shop{background:#191915;color:white;border:none}.sample{font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.list .links{margin-left:calc(18% + 13px)}
+@media(max-width:740px){aside{padding:20px;gap:10px}aside a{text-align:center;width:100%}#filters button{padding:9px 12px}nav #catalog{display:none}nav{gap:10px}.brand{font-size:19px}}
 </style><link rel="stylesheet" href="preview.css"><script src="peaks.js"></script>
 <header><a class="brand" href="./"><i class="disc"></i>Kai Djuric</a><nav><button class="active" id="catalog">Products</button><button id="about">About</button><button id="saved" class="saved"></button></nav></header>
-<main><section><div><h1>Music Tools<span>.</span></h1><p>Digital tools for practice, production and live performance.</p></div><svg id="wave" viewBox="0 0 560 165" aria-hidden="true"></svg></section>
+<main><section><div><h1>Music Tools<span>.</span></h1><p>Play along, read the score or work on your time.<br>Start with one of three free lessons.</p></div><svg id="wave" viewBox="0 0 560 165" aria-hidden="true"></svg></section>
+<aside><div><strong>Find the groove in 7/8</strong><p>Count 2 + 2 + 3 with Short Short Long. Keep going with Odd Hours for eight grooves, 16 brass studies and a gap metronome.</p></div>
+<a href="https://7729096936013.gumroad.com/l/hdgzki">Try the free lesson ↗</a>
+<a href="https://7729096936013.gumroad.com/l/hcahvg">Get Odd Hours · €24+ ↗</a></aside>
 <div class="bar"><div class="actions" id="filters"></div><div class="actions views"><small id="count" aria-live="polite"></small><button aria-label="Grid view" aria-pressed="true" id="tiles"><svg width="18" height="18" fill="currentColor"><path d="M0 0h8v8H0zM10 0h8v8h-8zM0 10h8v8H0zM10 10h8v8h-8z"/></svg></button><button aria-label="List view" aria-pressed="false" id="rows"><svg width="18" height="18" stroke="currentColor" stroke-width="2"><path d="M0 3h18M0 9h18M0 15h18"/></svg></button></div></div>
 <div id="grid"></div><div id="empty" hidden><p>Tap the heart on a product to save it here on this device.</p><button id="clear">Browse all products</button></div></main>
 <footer><span>© Kai Djuric · Belgrade</span><a href="https://7729096936013.gumroad.com">Gumroad store</a></footer>
 <dialog><button class="close" aria-label="Close" onclick="this.parentNode.close()"><svg width="18" height="18" stroke="currentColor" stroke-width="2"><path d="M2 2l14 14M16 2L2 16"/></svg></button><div id="content"></div></dialog>
 <script>
-const products=[{"k":"uteba","title":"Five Notes, Twelve Ways","cat":"Practice","label":"Improvisation studies","price":"€9+","url":"https://7729096936013.gumroad.com/l/uteba","summary":"12 call-and-response studies with concert and B♭ scores, 24 practice tracks and an offline player.","detail":"Listen for two bars, then play your answer. Work with the same five notes of D minor pentatonic at 80 and 100 BPM."},{"k":"oztdyy","title":"Belgrade After Dark","cat":"Production","label":"Backing tracks + stems","price":"€15+","url":"https://7729096936013.gumroad.com/l/oztdyy","summary":"Six grooves from 90 to 128 BPM with 30 stereo WAVs, six multitrack MIDI files and six longer MP3 play-alongs.","detail":"Play over a four-bar mix or rebuild the groove from individual drums, percussion, bass and keys. The stereo mixes and stems are 24-bit, 48 kHz."},{"k":"bqxtft","title":"Pulse Prints","cat":"Live","label":"Motion loops","price":"€12+","url":"https://7729096936013.gumroad.com/l/bqxtft","summary":"Six four-bar motion loops in widescreen and vertical Full HD. Includes 12 silent MP4s and a projection guide.","detail":"Cue each silent video on the downbeat. The six tempos run from 90 to 128 BPM, with horizontal and vertical versions of every design."},{"k":"vamzh","title":"Seven Colors","cat":"Practice","label":"Modal jazz lab","price":"€12+","url":"https://7729096936013.gumroad.com/l/vamzh","summary":"Seven modes. Twelve keys. One deep listening practice.","detail":"Explore all seven modes over a pedal tone. Play original four-bar studies with adjustable backing grooves and switch between concert, B♭ and E♭ parts."},{"k":"zyzigw","title":"The Gig Book","cat":"Live","label":"Set planner","price":"€7+","url":"https://7729096936013.gumroad.com/l/zyzigw","summary":"Offline set planner, printable show sheets and 12 booking messages in both English and Serbian.","detail":"Move songs and breaks around to see when your set will end. Save the plan, export a CSV or print a copy for the stage."},{"k":"jxqijh","title":"Two Bars In","cat":"Bundles","label":"Performance suite","price":"€29+","url":"https://7729096936013.gumroad.com/l/jxqijh","summary":"All four releases, the opening lesson, six previews and Keys Out, plus the expanded practice book. 16 core ZIPs and one bonus ZIP.","detail":"Includes Five Notes, Twelve Ways, Belgrade After Dark, Pulse Prints and The Gig Book. Together they cost €43 at their individual minimum prices."},{"k":"rzrgue","title":"KAI Prompt Mixer","cat":"Production","label":"Treblo prompts","price":"$12+","url":"https://7729096936013.gumroad.com/l/rzrgue","summary":"Search 32 sets, shape the groove and compare two versions of a music prompt. One offline browser app by Kai Djuric.","detail":"Browse 2,009 music prompts. Change the rhythm while keeping the harmony, compare two versions side by side and copy your choice into Treblo."}]
+const products=[
+  {
+    "k": "hdgzki",
+    "title": "Short Short Long",
+    "price": "€0+",
+    "url": "https://7729096936013.gumroad.com/l/hdgzki",
+    "cat": "Rhythm",
+    "summary": "A free 7/8 lesson in English and Serbian, grouping seven subdivisions as 2 + 2 + 3. Includes a 28-second audio reference.",
+    "detail": "",
+    "read": "../music-editions/?left=Seven-in-Three&right=Seven-in-Three&p1=2",
+    "free": true
+  },
+  {
+    "k": "hcahvg",
+    "title": "Odd Hours",
+    "price": "€24+",
+    "url": "https://7729096936013.gumroad.com/l/hcahvg",
+    "cat": "Rhythm",
+    "summary": "Eight odd-meter grooves, 16 brass studies, a gap metronome and a short 7/8 lesson.",
+    "detail": "",
+    "read": "../music-editions/?left=Brass-Bb&right=Brass-Concert&p1=1",
+    "free": false
+  },
+  {
+    "k": "dbsysn",
+    "title": "Brass in Odd Time",
+    "price": "€12+",
+    "url": "https://7729096936013.gumroad.com/l/dbsysn",
+    "cat": "Rhythm",
+    "summary": "Sixteen call-and-response studies in 5/8, 7/8, 9/8 and 11/8, B♭ and concert parts, with MusicXML, MIDI and MP3.",
+    "detail": "",
+    "read": "../music-editions/?left=Brass-Bb&right=Brass-Concert&p1=1",
+    "free": false
+  },
+  {
+    "k": "tnufye",
+    "title": "The Vanishing Click",
+    "price": "€7+",
+    "url": "https://7729096936013.gumroad.com/l/tnufye",
+    "cat": "Rhythm",
+    "summary": "Offline gap metronome, eleven patterns, eight drills and a seven-day plan with MP3 drills.",
+    "detail": "",
+    "read": "../music-editions/?left=Seven-Day-Plan&right=Seven-Day-Plan&p1=2",
+    "free": false
+  },
+  {
+    "k": "heosuy",
+    "title": "Uneven Streets",
+    "price": "€15+",
+    "url": "https://7729096936013.gumroad.com/l/heosuy",
+    "cat": "Rhythm",
+    "summary": "Eight odd-meter electronic sessions, 40 WAV files, eight multitrack MIDI files and eight MP3 arrangements.",
+    "detail": "",
+    "read": "../music-editions/?left=Session-Atlas&right=Session-Atlas&p1=2",
+    "free": false
+  },
+  {
+    "k": "hqfvck",
+    "title": "First Breath",
+    "price": "€0+",
+    "url": "https://7729096936013.gumroad.com/l/hqfvck",
+    "cat": "Brass",
+    "summary": "A free four-page tone lesson, an offline practice page and a pitch reference for B♭ trumpet and flugelhorn.",
+    "detail": "",
+    "read": "../music-editions/?left=First-Breath&right=First-Breath&p1=2",
+    "free": true
+  },
+  {
+    "k": "xnmuoe",
+    "title": "Breath Before Sound — Trumpet and Flugelhorn Tone Development",
+    "price": "€12+",
+    "url": "https://7729096936013.gumroad.com/l/xnmuoe",
+    "cat": "Brass",
+    "summary": "A seven-day tone routine with 16 studies, an offline practice app and an original play-along.",
+    "detail": "",
+    "read": "../music-editions/?left=Breath-Before-Sound&right=Start-with-G&p1=1",
+    "free": false
+  },
+  {
+    "k": "fehyui",
+    "title": "Breath Before Sound — 108 Studies",
+    "price": "€12+",
+    "url": "https://7729096936013.gumroad.com/l/fehyui",
+    "cat": "Brass",
+    "summary": "108 progressive study pages with 324 exercises for B♭ trumpet and flugelhorn.",
+    "detail": "",
+    "read": "../music-editions/?left=Breath-Before-Sound-108&right=Breath-Before-Sound-108&p1=2",
+    "free": false
+  },
+  {
+    "k": "vgxwwl",
+    "title": "Jazz Trumpet Workshop",
+    "price": "€15+",
+    "url": "https://7729096936013.gumroad.com/l/vgxwwl",
+    "cat": "Brass",
+    "summary": "108 jazz studies and 24 cadence drills in a 120-page PDF for intermediate B♭ trumpet and flugelhorn.",
+    "detail": "",
+    "read": "../music-editions/?left=Jazz-Trumpet-Workshop&right=Jazz-Trumpet-Workshop&p1=2",
+    "free": false
+  },
+  {
+    "k": "hzzzism",
+    "title": "Long Lines — Volumes 1–6 (PDF edition)",
+    "price": "€19+",
+    "url": "https://7729096936013.gumroad.com/l/hzzzism",
+    "cat": "Brass",
+    "summary": "144 modal études for B♭ trumpet and flugelhorn across six volumes and 324 pages.",
+    "detail": "",
+    "read": "../music-editions/?left=Long-Lines&right=Long-Lines-Vols-2-6&p1=1",
+    "free": false
+  },
+  {
+    "k": "wfwqgw",
+    "title": "Long Lines Studio",
+    "price": "€15+",
+    "url": "https://7729096936013.gumroad.com/l/wfwqgw",
+    "cat": "Brass",
+    "summary": "24 B♭ études, offline practice player, 54-page book and 24 demos plus 24 backings. Covers volume one of Long Lines.",
+    "detail": "",
+    "read": "../music-editions/?left=Long-Lines&right=Long-Lines&p1=2",
+    "free": false
+  },
+  {
+    "k": "uvdgxj",
+    "title": "The Colour of One Note",
+    "price": "€0+",
+    "url": "https://7729096936013.gumroad.com/l/uvdgxj",
+    "cat": "Jazz",
+    "summary": "A free one-minute harmony exercise with a browser player and two MP3s at 60 BPM.",
+    "detail": "",
+    "read": "",
+    "free": true
+  },
+  {
+    "k": "qxomqd",
+    "title": "Mode by Mode",
+    "price": "€12+",
+    "url": "https://7729096936013.gumroad.com/l/qxomqd",
+    "cat": "Jazz",
+    "summary": "21 modal jazz études with 42 MP3s, 21 MIDI files, 21 MusicXML scores and a 36-page book.",
+    "detail": "",
+    "read": "../music-editions/?left=Mode-by-Mode&right=Mode-by-Mode&p1=2",
+    "free": false
+  },
+  {
+    "k": "vamzh",
+    "title": "Seven Colors — Modal Jazz Lab",
+    "price": "€12+",
+    "url": "https://7729096936013.gumroad.com/l/vamzh",
+    "cat": "Jazz",
+    "summary": "Hear seven modes against a pedal in twelve keys. Includes concert, B♭ and E♭ notation, four-bar studies and MusicXML export.",
+    "detail": "Explore all seven modes over a pedal tone. Play original four-bar studies with adjustable backing grooves and switch between concert, B♭ and E♭ parts.",
+    "read": "../music-editions/?left=Seven-Colors-Scorebook&right=Seven-Colors-Scorebook&p1=2",
+    "free": false
+  },
+  {
+    "k": "uteba",
+    "title": "Five Notes, Twelve Ways",
+    "price": "€9+",
+    "url": "https://7729096936013.gumroad.com/l/uteba",
+    "cat": "Jazz",
+    "summary": "12 call-and-response studies with concert and B♭ scores, 24 practice tracks and an offline player.",
+    "detail": "Listen for two bars, then play your answer. Work with the same five notes of D minor pentatonic at 80 and 100 BPM.",
+    "read": "../music-editions/?left=Five-Notes-Bb&right=Five-Notes-Concert&p1=1",
+    "free": false
+  },
+  {
+    "k": "elrhd",
+    "title": "Night Lines",
+    "price": "€9+",
+    "url": "https://7729096936013.gumroad.com/l/elrhd",
+    "cat": "Jazz",
+    "summary": "24 Belgrade jazz études in a 100-page book with B♭ and concert parts plus 24 MIDI play-alongs.",
+    "detail": "",
+    "read": "../music-editions/?left=Night-Lines&p0=4&right=Night-Lines&p1=5&link=1",
+    "free": false
+  },
+  {
+    "k": "mahrv",
+    "title": "Three Notes In — Volumes 1–3",
+    "price": "€15+",
+    "url": "https://7729096936013.gumroad.com/l/mahrv",
+    "cat": "Jazz",
+    "summary": "Three 100-page pattern books, 144 MIDI files and 144 editable MusicXML scores.",
+    "detail": "",
+    "read": "../music-editions/?left=Three-Notes-In&right=Three-Notes-In-Vol-2&p1=1",
+    "free": false
+  },
+  {
+    "k": "zbdrkk",
+    "title": "Long Lines Piano Accompaniment",
+    "price": "€12+",
+    "url": "https://7729096936013.gumroad.com/l/zbdrkk",
+    "cat": "Piano",
+    "summary": "24 concert-pitch accompaniments of 64 bars with MP3, MIDI and MusicXML. Horn book is sold separately.",
+    "detail": "",
+    "read": "../music-editions/?left=Long-Lines-Piano&right=Long-Lines-Piano&p1=2",
+    "free": false
+  },
+  {
+    "k": "glduuj",
+    "title": "Morning Study No. 12",
+    "price": "€5+",
+    "url": "https://7729096936013.gumroad.com/l/glduuj",
+    "cat": "Piano",
+    "summary": "An eight-page piano study with editable score and MP3 at 112 BPM.",
+    "detail": "",
+    "read": "../music-editions/?left=Morning-Study-No-12&right=Morning-Study-No-12&p1=2",
+    "free": false
+  },
+  {
+    "k": "tqzzeh",
+    "title": "Bamboo Rain",
+    "price": "€5+",
+    "url": "https://7729096936013.gumroad.com/l/tqzzeh",
+    "cat": "Piano",
+    "summary": "An 11-page solo piano nocturne with MusicXML and MP3 reference.",
+    "detail": "",
+    "read": "../music-editions/?left=Bamboo-Rain-Nocturne&right=Bamboo-Rain-Nocturne&p1=2",
+    "free": false
+  },
+  {
+    "k": "qipbjo",
+    "title": "I Just Wana Love You Baby",
+    "price": "€7+",
+    "url": "https://7729096936013.gumroad.com/l/qipbjo",
+    "cat": "Piano",
+    "summary": "Solo and two-piano editions with individual parts, editable notation and two MP3 references.",
+    "detail": "",
+    "read": "../music-editions/?left=I-Just-Wana-Love-You-Baby-Solo-Piano-v2&right=I-Just-Wana-Love-You-Baby-Duet&p1=1",
+    "free": false
+  },
+  {
+    "k": "jxqijh",
+    "title": "Two Bars In",
+    "price": "€29+",
+    "url": "https://7729096936013.gumroad.com/l/jxqijh",
+    "cat": "Live",
+    "summary": "Five Notes, Twelve Ways, Belgrade After Dark, Pulse Prints and The Gig Book in one performance suite, with Keys Out and an expanded practice book.",
+    "detail": "Save €14 compared with buying the four products separately at their minimum prices.",
+    "read": "../music-editions/?left=Two-Bars-In-Playbook&right=Kai-Djuric-Eb-Charts&p1=1",
+    "free": false
+  },
+  {
+    "k": "oztdyy",
+    "title": "Belgrade After Dark",
+    "price": "€15+",
+    "url": "https://7729096936013.gumroad.com/l/oztdyy",
+    "cat": "Live",
+    "summary": "Six grooves from 90 to 128 BPM with 30 stereo WAVs, six multitrack MIDI files and six longer MP3 play-alongs.",
+    "detail": "Play over a four-bar mix or rebuild the groove from individual drums, percussion, bass and keys. The stereo mixes and stems are 24-bit, 48 kHz.",
+    "read": "../music-editions/?left=Session-Guide&right=Chart-Book&p1=1",
+    "free": false
+  },
+  {
+    "k": "bqxtft",
+    "title": "Pulse Prints",
+    "price": "€12+",
+    "url": "https://7729096936013.gumroad.com/l/bqxtft",
+    "cat": "Live",
+    "summary": "Six four-bar motion loops in widescreen and vertical Full HD. Includes 12 silent MP4s and a projection guide.",
+    "detail": "Cue each silent video on the downbeat. The six tempos run from 90 to 128 BPM, with horizontal and vertical versions of every design.",
+    "read": "../music-editions/?left=Projection-Guide&right=Projection-Guide&p1=2",
+    "free": false
+  },
+  {
+    "k": "zyzigw",
+    "title": "The Gig Book",
+    "price": "€7+",
+    "url": "https://7729096936013.gumroad.com/l/zyzigw",
+    "cat": "Live",
+    "summary": "Offline set planner, printable show sheets and 12 booking messages in both English and Serbian.",
+    "detail": "Move songs and breaks around to see when your set will end. Save the plan, export a CSV or print a copy for the stage.",
+    "read": "../music-editions/?left=Show-File&right=Show-File&p1=2",
+    "free": false
+  },
+  {
+    "k": "kmdpem",
+    "title": "Kai Logic Chains",
+    "price": "€7+",
+    "url": "https://7729096936013.gumroad.com/l/kmdpem",
+    "cat": "Production",
+    "summary": "PDF and browser guide for recording trumpet, flugelhorn and vocals with stock Logic Pro effects.",
+    "detail": "",
+    "read": "../music-editions/?left=Kai-Logic-Chains&right=Kai-Recording-Sessions&p1=1",
+    "free": false
+  },
+  {
+    "k": "rzrgue",
+    "title": "KAI Prompt Mixer for Treblo | 2,009 Music Prompts",
+    "price": "$12+",
+    "url": "https://7729096936013.gumroad.com/l/rzrgue",
+    "cat": "Production",
+    "summary": "Search 2,009 text prompts across 32 sets. Compare two versions offline, then copy one into Treblo for audio generation.",
+    "detail": "Browse 2,009 music prompts. Change the rhythm while keeping the harmony, compare two versions side by side and copy your choice into Treblo.",
+    "read": "",
+    "free": false
+  },
+  {
+    "k": "utvfte",
+    "title": "KAY Album Series | 10 Prompt Mixers for Treblo",
+    "price": "€9+",
+    "url": "https://7729096936013.gumroad.com/l/utvfte",
+    "cat": "Production",
+    "summary": "10 offline mixers, 81 track ideas and 243 editable music prompts in one ZIP, with cover art and liner notes for each fictional album.",
+    "detail": "",
+    "read": "",
+    "free": false
+  },
+  {
+    "k": "ixypab",
+    "title": "From Skill to Course",
+    "price": "€15+",
+    "url": "https://7729096936013.gumroad.com/l/ixypab",
+    "cat": "Production",
+    "summary": "A practical guide, workbook, two videos and an offline course builder for musicians, designers and teachers.",
+    "detail": "",
+    "read": "../music-editions/?left=From-Skill-to-Course&right=Course-Workbook&p1=1",
+    "free": false
+  }
+]
 const $=s=>document.querySelector(s), modal=$('dialog'), love='<svg class="love" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21 3 12C-3 5 6-2 12 5 18-2 27 5 21 12Z"/></svg>'
 for(let i=0;i<44;i++){
 let t=i/43,d=''
@@ -27,11 +363,23 @@ function render(){
 $('#saved').innerHTML=love+' Saved ('+fav.length+')'
 $('#saved').setAttribute('aria-pressed',filter==='Saved')
 $('#catalog').classList.toggle('active',filter!=='Saved')
-$('#filters').innerHTML=['All products','Practice','Production','Live','Bundles'].map(f=>`<button aria-pressed="${f===filter}" onclick="choose(this.textContent)">${f}</button>`).join('')
-let group=products.filter(p=>filter==='All products'||filter===p.cat||filter==='Saved'&&fav.includes(p.k))
+$('#filters').innerHTML=['All products','Free','Packs','Rhythm','Brass','Jazz','Piano','Live','Production'].map(f=>`<button aria-pressed="${f===filter}" onclick="choose(this.textContent)">${f}</button>`).join('')
+let group=products.filter(p=>filter==='All products'||filter===p.cat||filter==='Free'&&p.free||filter==='Packs'&&['hcahvg','jxqijh','mahrv','hzzzism','utvfte'].includes(p.k)||filter==='Saved'&&fav.includes(p.k))
 $('#count').textContent=group.length+' product'+(group.length===1?'':'s')
 $('#empty').hidden=!!group.length
-$('#grid').innerHTML=group.map(p=>`<article><button class="item" onclick="details('${p.k}')"><div class="art"><img alt="" src="${p.k}.webp"><img alt="" class="peek" loading="lazy" src="${peek(p.k)}"><span class="preview">Preview</span></div><div class="info"><div class="title"><h2>${p.title}</h2><span class="price">${p.price}</span></div><span class="meta">${p.label}</span></div></button><button class="heart" aria-label="Save ${p.title}" aria-pressed="${fav.includes(p.k)}" onclick="toggleFav('${p.k}')">${love}</button></article>`).join('')}
+$('#grid').innerHTML=group.map(p=>{
+ const preview=!!pages[p.k]
+ const art=preview ? `<button class="item" aria-label="Preview ${p.title} · ${p.price}" onclick="details('${p.k}')">` : `<a class="item" href="${p.url}">`
+ const included=['hdgzki','tnufye','dbsysn','heosuy'].includes(p.k)
+ return `<article><div class="item-wrap">${art}<div class="art"><img loading="lazy" alt="" src="${p.k}.webp">
+ ${preview?`<img alt="" class="peek" loading="lazy" src="${peek(p.k)}"><span class="preview">Preview</span>`:''}</div>
+ <div class="info"><div class="title"><h2>${p.title}</h2><span class="price">${p.price}</span></div><p>${p.summary}</p></div>
+ ${preview?'</button>':'</a>'}</div>
+ ${included?'<a class="meta" href="https://7729096936013.gumroad.com/l/hcahvg">Included in Odd Hours ↗</a>':''}
+ <div class="links"><a class="shop" href="${p.url}">${p.free?'Get free on Gumroad':'Buy on Gumroad'} ↗</a>
+ ${p.read?`<a class="sample" href="${p.read}">Read sample</a>`:''}</div>
+ <button class="heart" aria-label="Save ${p.title}" aria-pressed="${fav.includes(p.k)}" onclick="toggleFav('${p.k}')">${love}</button></article>`
+}).join('')}
 function toggleFav(k){fav=fav.includes(k)?fav.filter(x=>x!==k):fav.concat(k);try{localStorage.kaiSaved=JSON.stringify(fav)}catch{}render()}
 function show(html){$('#content').innerHTML=html;modal.showModal();modal.scrollTop=0}
 modal.onclick=e=>{if(e.target===modal)modal.close()}
