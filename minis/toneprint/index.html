@@ -1,0 +1,89 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Toneprint • Wind studies</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:30px 5%;max-width:1040px;background:#101922;color:#f4edda;font:16px/1.5 system-ui}h1{font:italic 64px Georgia;margin:12px 0;letter-spacing:-3px}small,b{font:600 13px monospace;letter-spacing:1px;color:#85dfcf}p{max-width:680px;color:#ccd3d6}button,label,select{display:inline-block;padding:10px 13px;border:1px solid #586975;border-radius:24px;background:#192834;color:inherit;cursor:pointer;font:inherit;margin:3px 2px}button:first-child,button:hover,label:hover{background:#f5bf72;color:#101922}section{margin:18px 0;padding:15px;border:1px solid #3b4a56;border-radius:15px;background:#16222d}canvas{display:block;width:100%;height:172px}strong{font:italic 25px Georgia;margin-right:12px}#msg{color:#f5bf72;min-height:26px}details{border-top:1px solid #465362;padding:14px 0}summary{cursor:pointer}em{color:#ff9972}input{width:1px;position:absolute;opacity:0}label:focus-within{outline:2px solid white}button:disabled,label:has(input:disabled){opacity:.45}footer{font-size:14px;color:#98adb8}
+</style>
+<a href="/minis/" style="color:#85dfcf">← KAI Minis</a><small>KAI DJURIC　 /　 WIND STUDIES　 01</small><h1>Toneprint</h1>
+<p>One note, two ways. Listen first. Follow the gold thread through each sound, then play the shape you want to hear.</p>
+<select id=key aria-label="Written pitch transposition"><option value=2>B♭ trumpet · flugel · clarinet</option><option value=0>Concert · flute · trombone</option><option value=9>E♭ alto sax</option><option value=14>B♭ tenor sax</option><option value=7>F horn</option><option value=21>E♭ baritone sax</option></select>
+<button id=demo>Reset demos</button>
+<div id=msg role=status>Two synthesized examples · same concert B♭3</div>
+<main></main>
+<button id=zoom>Inspect first 0.6 s</button> <button id=stop>Stop audio</button>
+<p><b>READ THE SHAPE</b><br>Time runs left to right. Thickness follows recorded level. The gold thread follows pitch around the nearest note to the take’s median. Dots appear where the sound repeats less regularly. Turquoise shifts toward <em>coral</em> as the spectrum brightens.</p>
+<details open><summary>Try it on your horn</summary><p>Record one comfortable note for about three seconds. Let it end before the timer runs out. Rest. Repeat with a softer entrance, keeping the phone fixed. Zoom in. Does the thread appear immediately, or do dots come first? Now try copying A’s entrance and B’s ending in one breath.</p><p>On B♭ trumpet or flugelhorn, try written C4, sounding B♭3. On flute, choose any comfortable note. A textured edge can be a musical choice.</p></details>
+<details><summary>How to interpret the marks</summary><p>Each take starts near the first detected sound. Both use the same time scale and normalize thickness separately. Horizontal guides sit 50 cents above and below the reference. Pitch beyond ±65 cents is clipped. A missing thread means uncertain pitch. A delayed thread can also come from the detection window.</p><p>For isolated sustained notes around 65–1100 Hz. A lag comparison estimates pitch and irregularity in 60 ms windows. Brightness uses the ratio of first-difference energy to signal energy. Compare the same note, instrument and mic position. Room noise, vibrato, phone processing and strong overtones can alter the marks or cause octave errors. The display cannot measure air pressure, lip tension or technique.</p></details>
+<footer>Local audio only · No uploads · Reloading clears takes. If microphone access is blocked, import a short recording. Only the first five seconds are analysed.</footer>
+<script>
+const $=s=>document.querySelector(s),msg=$('#msg'),takes=[],panels=[];let ctx,source,zoom=false;
+function synth(k){
+let r=24000,x=new Float32Array(4*r),phase=0,seed=42;
+for(let i=0;i<x.length;i++){
+let t=i/r,u=Math.max(0,t-(k?.14:0)),c=k?-42*Math.exp(-u*7)+12*Math.sin(u*31)*Math.min(1,u/2):3*Math.sin(27*u);
+phase+=2*Math.PI*233.082*2**(c/1200)/r;
+let env=Math.min(1,u/(k?.33:.035))*Math.max(0,Math.min(1,(3.5-t)/(k?1.1:.12)))*(.64+.32*Math.sin(t*1.4));
+seed=seed*16807%2147483647;
+x[i]=.32*env*(Math.sin(phase)+.39*Math.sin(2*phase)+(.08+.32*Math.exp(-u*3))*Math.sin(4*phase))+(seed/2147483647-.5)*(k?.15:.012)*Math.exp(-t*6)*Math.min(1,t*60)
+}return analyse(x,r)}
+function analyse(raw,r){
+let x=raw.slice(0,5*r),step=Math.max(1,Math.floor(r/12000)),s=r/step,y=new Float32Array(Math.floor(x.length/step));
+for(let i=0;i<y.length;i++)for(let j=0;j<step;j++)y[i]+=x[i*step+j]/step;
+let frames=[],peak=0,n=Math.round(.06*s),max=Math.ceil(s/65),min=Math.floor(s/1100);
+for(let a=0;a+n<=y.length;a+=Math.round(s*.01)){
+let e=0,d=0;
+for(let j=a+1;j<a+n;j++){e+=y[j]**2;d+=(y[j]-y[j-1])**2}
+let v=Math.sqrt(e/n);peak=Math.max(peak,v);frames.push({a,t:a/s,v,b:Math.sqrt(d/(e+1e-12))})
+}
+if(peak<.0001)throw Error('No clear sound. Try closer to the mic.');
+let start=frames.find(f=>f.v>peak*.045).t;
+for(let f of frames){
+f.t-=start;f.v/=peak;if(f.v<.035)continue;
+let scores=[],best=0,lag=0;
+for(let l=min-1;l<=max+1;l++){
+let sum=0,pow=0;
+for(let i=f.a;i<f.a+n-max-1;i++){let u=y[i],w=y[i+l];sum+=2*u*w;pow+=u*u+w*w}
+scores[l]=sum/(pow+1e-15);
+if(l>min&&scores[l-1]>scores[l-2]&&scores[l-1]>=scores[l]&&scores[l-1]>best+.035){best=scores[l-1];lag=l-1}
+}
+f.noise=1-best;
+if(best>.7){let l=lag,h=.5*(scores[l-1]-scores[l+1])/(scores[l-1]-2*scores[l]+scores[l+1]);f.pitch=69+12*Math.log2(s/(l+h)/440)}
+}
+let notes=frames.filter(f=>f.pitch&&f.v>.17).map(f=>f.pitch).sort((a,b)=>a-b);
+return {frames,x,r,start,m:Math.round(notes[Math.floor(notes.length/2)])}}
+function name(m){return ['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'][m%12]+(Math.floor(m/12)-1)}
+function draw(i,time=-1){
+let {frames,m}=takes[i],p=panels[i],canvas=p.querySelector('canvas'),w=canvas.clientWidth,h=172,scale=w/(zoom?.6:5);
+canvas.width=2*w;canvas.height=h*2;let g=canvas.getContext('2d');g.scale(2,2);
+p.querySelector('small').textContent=isFinite(m)?name(m+Number($('#key').value))+' written · '+name(m)+' concert':'Pitch uncertain';
+for(let j of [-1,0,1]){g.fillStyle='#394751';g.fillRect(0,78+j*34,w,1)}
+let last=null;
+for(let f of frames){
+let x=f.t*scale;if(x<0||x>w||f.v<.035){last=null;continue}
+let y=78-(f.pitch?Math.max(-.65,Math.min(.65,f.pitch-m||0))*68:0),rad=27*Math.sqrt(f.v),b=Math.min(1,Math.max(0,(f.b-.11)*4));
+g.fillStyle='rgb('+[79+176*b,202-85*b,192-102*b].map(Math.round)+')';g.fillRect(x,y-rad,scale*.0101+1,2*rad);
+g.fillStyle='#f8e6cd';for(let j=0;j<Math.round(16*f.noise);j++)g.fillRect(x+Math.sin(j*53)*3,y+(j%2?1:-1)*(rad+4+13*Math.abs(Math.sin(f.a+j*2))),1.6,1.6);
+if(f.pitch){g.strokeStyle='#ffea94';g.lineWidth=2;g.beginPath();g.moveTo(...(last||[x,y]));g.lineTo(x+1,y);g.stroke();last=[x,y]}else last=null
+}
+g.fillStyle='#a7bac5';g.font='12px monospace';for(let j=0;j<5;j++)g.fillText(zoom?(j*120)+'ms':j+'s',j*w/5,165);
+if(time>=0)g.fillRect(time*scale,0,2,148)
+}
+function refresh(){takes.forEach((_,i)=>draw(i))}
+function reset(){halt();for(let i=0;i<2;i++){takes[i]=synth(i);panels[i].querySelector('strong').textContent=i?'B · Bloom':'A · Clear'}refresh();msg.textContent='Synthesized examples · same concert B♭3'}
+function halt(){if(source){source.stop();source=null}refresh()}
+async function audio(){ctx??=new AudioContext();await ctx.resume()}
+async function play(i){await audio();halt();let {x,r,start}=takes[i],buf=ctx.createBuffer(1,x.length,r);buf.copyToChannel(x,0);let a=source=ctx.createBufferSource();a.buffer=buf;a.connect(ctx.destination);let t=ctx.currentTime;a.start(0,start,zoom?.6:x.length/r-start);a.onended=()=>{if(source===a){source=null;refresh()}};function tick(){if(source===a){draw(i,ctx.currentTime-t);requestAnimationFrame(tick)}}tick()}
+async function capture(i,file){
+halt();let stream;let controls=document.querySelectorAll('button,input');controls.forEach(x=>x.disabled=true);
+try{await audio();let bytes;
+if(file){bytes=await file.arrayBuffer()}else{
+msg.textContent='Allow microphone access…';
+stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+let rec=new MediaRecorder(stream),chunks=[];rec.ondataavailable=e=>chunks.push(e.data);
+let done=new Promise((ok,no)=>{rec.onstop=ok;rec.onerror=no});rec.start();
+for(let n=5;n;n--){msg.textContent='Play now · '+n+' s';await new Promise(r=>setTimeout(r,1000))}rec.stop();await done;bytes=await new Blob(chunks).arrayBuffer()}
+let buf=await ctx.decodeAudioData(bytes);takes[i]=analyse(buf.getChannelData(0),buf.sampleRate);panels[i].querySelector('strong').textContent=(i?'B':'A')+' · Your take';refresh();msg.textContent='Take ready · listen and compare'
+}catch(e){msg.textContent=e.message?.startsWith('No clear')?e.message:'Could not read audio. Try importing a short WAV or MP3.'}
+finally{stream?.getTracks().forEach(t=>t.stop());controls.forEach(x=>x.disabled=false)}}
+for(let i=0;i<2;i++){
+let p=document.createElement('section');panels.push(p);$('main').append(p);p.innerHTML='<strong></strong><small></small><canvas aria-label="Tone trace"></canvas><div><button>▶ Listen</button><button>Record 5s</button><label>Import audio<input type=file accept="audio/*"></label></div>';let [a,b]=p.querySelectorAll('button');a.onclick=()=>play(i);b.onclick=()=>capture(i);p.querySelector('input').onchange=e=>{let f=e.target.files[0];if(f)capture(i,f);e.target.value=''}}
+$('#key').onchange=refresh;$('#stop').onclick=halt;$('#demo').onclick=reset;$('#zoom').onclick=e=>{zoom=!zoom;e.target.textContent=zoom?'Show whole note':'Inspect first 0.6 s';halt()};window.onresize=refresh;reset()
+</script></html>
