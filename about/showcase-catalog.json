@@ -84,6 +84,13 @@
     "group": "Music learning"
   },
   {
+    "title": "Faculty teaching demonstration",
+    "url": "https://kajica2.github.io/learn/faculty/",
+    "kind": "Teaching demonstration",
+    "desc": "A bilingual presentation of rhythm, tone and improvisation with three practical examples.",
+    "group": "Music learning"
+  },
+  {
     "title": "Seven-step player",
     "url": "https://kajica2.github.io/kai-minis/#box",
     "kind": "Interactive tool",
@@ -221,6 +228,20 @@
     "url": "https://kajica2.github.io/full-immersive/",
     "kind": "Artist project",
     "desc": "Selected audiovisual films and live performance formats.",
+    "group": "Visual & media creation"
+  },
+  {
+    "title": "Media Merger",
+    "url": "https://kajica2.github.io/kai-minis/tools/media-merger/",
+    "kind": "Interactive tool",
+    "desc": "Join video clips, layer soundtracks and mix audio locally.",
+    "group": "Visual & media creation"
+  },
+  {
+    "title": "Shader Arsenal",
+    "url": "https://kajica2.github.io/kai-minis/tools/shader-arsenal/",
+    "kind": "Interactive audio demo",
+    "desc": "Explore 27 browser-local WebGL presets with microphone-driven visuals.",
     "group": "Visual & media creation"
   },
   {
