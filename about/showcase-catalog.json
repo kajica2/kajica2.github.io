@@ -1,0 +1,310 @@
+[
+  {
+    "title": "Learn Music with Kai",
+    "url": "https://kajica2.github.io/learn/",
+    "kind": "Music method",
+    "desc": "Explore seven layers of sound through interactive lessons by ear, eye and movement.",
+    "group": "Music learning"
+  },
+  {
+    "title": "RhythmCanvas",
+    "url": "https://kajica2.github.io/kai-minis/tools/rhythmcanvas/",
+    "kind": "Interactive tool",
+    "desc": "Listen, tap and compare rhythmic patterns.",
+    "group": "Music learning"
+  },
+  {
+    "title": "Toneprint",
+    "url": "https://kajica2.github.io/kai-minis/toneprint/",
+    "kind": "Interactive tool",
+    "desc": "Visualise pitch, intensity and the character of a note.",
+    "group": "Music learning"
+  },
+  {
+    "title": "MakuMusica",
+    "url": "https://kajica2.github.io/kai-minis/tools/makumusica/",
+    "kind": "Practice studio",
+    "desc": "Plan weekly practice and browse instrument exercises.",
+    "group": "Music learning"
+  },
+  {
+    "title": "Harmonic Study Engine",
+    "url": "https://kajica2.github.io/harmonic-study-engine/",
+    "kind": "Project",
+    "desc": "A modular environment for harmony and melodic practice.",
+    "group": "Music learning"
+  },
+  {
+    "title": "SoloKit",
+    "url": "https://kajica2.github.io/solokit/",
+    "kind": "Project",
+    "desc": "Pattern analysis and search for jazz solo study.",
+    "group": "Music learning"
+  },
+  {
+    "title": "Better iReal Book",
+    "url": "https://kajica2.github.io/better-ireal-book/",
+    "kind": "Project",
+    "desc": "Experiments in chord-chart practice and transposition.",
+    "group": "Music learning"
+  },
+  {
+    "title": "Music Editions",
+    "url": "https://kajica2.github.io/music-editions/#library",
+    "kind": "Score library",
+    "desc": "Read and download the public score collection.",
+    "group": "Music learning"
+  },
+  {
+    "title": "First Breath",
+    "url": "https://kajica2.github.io/music-editions/lessons/trumpet-first-breath/",
+    "kind": "Guided lesson",
+    "desc": "A gentle, ear-led tone lesson for brass.",
+    "group": "Music learning"
+  },
+  {
+    "title": "Short Short Long",
+    "url": "https://kajica2.github.io/music-editions/lessons/7-8-rhythm-short-short-long/",
+    "kind": "Guided lesson",
+    "desc": "Learn the 2 + 2 + 3 grouping in 7/8.",
+    "group": "Music learning"
+  },
+  {
+    "title": "The Colour of One Note",
+    "url": "https://kajica2.github.io/music-editions/lessons/one-note-harmony/",
+    "kind": "Guided lesson",
+    "desc": "Explore how harmony changes the meaning of a note.",
+    "group": "Music learning"
+  },
+  {
+    "title": "Music Tools",
+    "url": "https://kajica2.github.io/music-tools/",
+    "kind": "Product library",
+    "desc": "Practice packs, études and interactive music downloads.",
+    "group": "Music learning"
+  },
+  {
+    "title": "Seven-step player",
+    "url": "https://kajica2.github.io/kai-minis/#box",
+    "kind": "Interactive tool",
+    "desc": "Build a short rhythmic sequence step by step.",
+    "group": "Sound & music making"
+  },
+  {
+    "title": "KAI + KAY Mixers",
+    "url": "https://kajica2.github.io/kai-minis/tools/prompt-mixers/",
+    "kind": "Interactive tool",
+    "desc": "Explore combinations of tempo, instruments and production cues.",
+    "group": "Sound & music making"
+  },
+  {
+    "title": "Sonic Weaver",
+    "url": "https://kajica2.github.io/kai-minis/tools/sonic-weaver/",
+    "kind": "Interactive tool",
+    "desc": "Experiment with browser-based sound and listening presets.",
+    "group": "Sound & music making"
+  },
+  {
+    "title": "Sirenic Engine",
+    "url": "https://kajica2.github.io/kai-minis/tools/sirenic-engine/",
+    "kind": "Interactive tool",
+    "desc": "Shape generative sound using stochastic controls.",
+    "group": "Sound & music making"
+  },
+  {
+    "title": "Echo Manifold",
+    "url": "https://kajica2.github.io/echo-manifold/",
+    "kind": "Interactive tool",
+    "desc": "Generative audio engine with harmonic formulas and algorithmic modes.",
+    "group": "Sound & music making"
+  },
+  {
+    "title": "Music Transcription Monitor",
+    "url": "https://kajica2.github.io/music-transcription-monitor/",
+    "kind": "Project",
+    "desc": "Research into musical audio and automatic transcription.",
+    "group": "Sound & music making"
+  },
+  {
+    "title": "Suno Hermes",
+    "url": "https://kajica2.github.io/suno-hermes/",
+    "kind": "Project",
+    "desc": "Explore the music creation workflow and project documentation.",
+    "group": "Sound & music making"
+  },
+  {
+    "title": "BeatCanvas",
+    "url": "https://kajica2.github.io/kai-minis/tools/beatcanvas/",
+    "kind": "Interactive tool",
+    "desc": "Create visuals responsive to audio, with movable text layers.",
+    "group": "Visual & media creation"
+  },
+  {
+    "title": "UNMASK",
+    "url": "https://kajica2.github.io/kai-minis/tools/unmask/",
+    "kind": "Interactive tool",
+    "desc": "Create image-based messages in different formats.",
+    "group": "Visual & media creation"
+  },
+  {
+    "title": "Liquid Glass",
+    "url": "https://kajica2.github.io/kai-minis/tools/liquid-glass/",
+    "kind": "Interactive tool",
+    "desc": "Live webcam and uploaded-video visual effects.",
+    "group": "Visual & media creation"
+  },
+  {
+    "title": "Image to 3D",
+    "url": "https://kajica2.github.io/kai-minis/tools/image-to-3d/",
+    "kind": "Interactive tool",
+    "desc": "Extrude3D and LithoGen: silhouettes and photo reliefs.",
+    "group": "Visual & media creation"
+  },
+  {
+    "title": "Surface Studies / Forma",
+    "url": "https://kajica2.github.io/kai-minis/tools/surface-studies/",
+    "kind": "Interactive tool",
+    "desc": "Explore a mouse-reactive sculptural surface.",
+    "group": "Visual & media creation"
+  },
+  {
+    "title": "The Artist’s Script",
+    "url": "https://kajica2.github.io/kai-minis/tools/artists-script/",
+    "kind": "Interactive lab",
+    "desc": "Explore colour, form and visual composition.",
+    "group": "Visual & media creation"
+  },
+  {
+    "title": "Kinetic Affirmations",
+    "url": "https://kajica2.github.io/kai-minis/tools/kinetic-affirmations/",
+    "kind": "Interactive tool",
+    "desc": "Kinetic typography, paced reading and local journaling.",
+    "group": "Visual & media creation"
+  },
+  {
+    "title": "Evolving Art",
+    "url": "https://kajica2.github.io/evolving-art/",
+    "kind": "Project",
+    "desc": "Experiments with generative art and evolving forms.",
+    "group": "Visual & media creation"
+  },
+  {
+    "title": "Arteffacts",
+    "url": "https://kajica2.github.io/arteffacts/",
+    "kind": "Gallery",
+    "desc": "A collection of visual and web experiments.",
+    "group": "Visual & media creation"
+  },
+  {
+    "title": "RNN / Generative Algorithms",
+    "url": "https://kajica2.github.io/rnn/",
+    "kind": "Project",
+    "desc": "A collection of generative algorithm experiments.",
+    "group": "Visual & media creation"
+  },
+  {
+    "title": "Morpha Protocol",
+    "url": "https://kajica2.github.io/morpha-protocol/",
+    "kind": "Project",
+    "desc": "A protocol for non-verbal symbolic communication through transformation.",
+    "group": "Visual & media creation"
+  },
+  {
+    "title": "Sainted Word Records",
+    "url": "https://kajica2.github.io/sainted-word-records/",
+    "kind": "Project",
+    "desc": "Audio-reactive video research; BeatCanvas is its live editor alternative.",
+    "group": "Visual & media creation"
+  },
+  {
+    "title": "Full Immersive",
+    "url": "https://kajica2.github.io/full-immersive/",
+    "kind": "Artist project",
+    "desc": "Selected audiovisual films and live performance formats.",
+    "group": "Visual & media creation"
+  },
+  {
+    "title": "Agent Hub Framework",
+    "url": "https://kajica2.github.io/agent-hub-framework/",
+    "kind": "Project",
+    "desc": "Tools and architecture for multi-agent workflows.",
+    "group": "Creative technology & research"
+  },
+  {
+    "title": "Binary Ring",
+    "url": "https://kajica2.github.io/binary-ring-credits-system/",
+    "kind": "Project",
+    "desc": "An AI frontend generator and credits-system experiment.",
+    "group": "Creative technology & research"
+  },
+  {
+    "title": "Digital Twin",
+    "url": "https://kajica2.github.io/digital-twin/",
+    "kind": "Project",
+    "desc": "Digital twin research and project overview.",
+    "group": "Creative technology & research"
+  },
+  {
+    "title": "Directory Gradio 2",
+    "url": "https://kajica2.github.io/directory_gradio2/",
+    "kind": "Directory",
+    "desc": "A directory of Gradio projects and tools.",
+    "group": "Creative technology & research"
+  },
+  {
+    "title": "Directory Site",
+    "url": "https://kajica2.github.io/directory_site/",
+    "kind": "Directory",
+    "desc": "Browse a collection of development resources.",
+    "group": "Creative technology & research"
+  },
+  {
+    "title": "Gradio Pipeline Directory",
+    "url": "https://kajica2.github.io/gradio-pipeline-directory/",
+    "kind": "Directory",
+    "desc": "Browse audio and video pipeline resources.",
+    "group": "Creative technology & research"
+  },
+  {
+    "title": "Gradio Pipeline Hub",
+    "url": "https://kajica2.github.io/gradio-pipeline-hub/",
+    "kind": "Directory",
+    "desc": "A hub for Gradio pipeline projects.",
+    "group": "Creative technology & research"
+  },
+  {
+    "title": "Music + Video Toolbox",
+    "url": "https://kajica2.github.io/toolbox-site/",
+    "kind": "Directory",
+    "desc": "A collection of music and video pipeline tools.",
+    "group": "Creative technology & research"
+  },
+  {
+    "title": "Kai Systems",
+    "url": "https://kajica2.github.io/kai-systems/",
+    "kind": "Project",
+    "desc": "A collection of production stacks and system designs.",
+    "group": "Creative technology & research"
+  },
+  {
+    "title": "MiniMax Style Guide",
+    "url": "https://kajica2.github.io/minimax_style/",
+    "kind": "Guide",
+    "desc": "A visual style guide and documentation project.",
+    "group": "Creative technology & research"
+  },
+  {
+    "title": "Prompting System",
+    "url": "https://kajica2.github.io/prompting-system/",
+    "kind": "Guide",
+    "desc": "A visual guide to a four-level prompting system.",
+    "group": "Creative technology & research"
+  },
+  {
+    "title": "In Progress",
+    "url": "https://kajica2.github.io/inprogress/",
+    "kind": "Project archive",
+    "desc": "An index of agentic pipeline and swarm experiments.",
+    "group": "Creative technology & research"
+  }
+]
